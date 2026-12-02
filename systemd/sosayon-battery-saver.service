@@ -1,0 +1,6 @@
+[Unit]
+Description=Apply low-battery limits to the local Windows VM
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/sosayon-battery-saver

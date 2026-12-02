@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Reduce the local Windows VM load when battery is low; restore it on AC.
+set -euo pipefail
+
+readonly BATTERY="/sys/class/power_supply/BAT1"
+readonly THRESHOLD="${SOSAYON_BATTERY_THRESHOLD:-20}"
+readonly VM_UNIT="win11-qemu.service"
+readonly STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/sosayon-battery-saver"
+readonly STATE_FILE="$STATE_DIR/mode"
+
+[[ -r "$BATTERY/capacity" && -r "$BATTERY/status" ]] || exit 0
+capacity="$(<"$BATTERY/capacity")"
+status="$(<"$BATTERY/status")"
+mkdir -p "$STATE_DIR"
+
+if [[ "$status" == "Discharging" && "$capacity" -le "$THRESHOLD" ]]; then
+  mode="battery-save"
+  quota="50%"
+  weight="25"
+else
+  mode="balanced"
+  quota="150%"
+  weight="100"
+fi
+
+previous="$(cat "$STATE_FILE" 2>/dev/null || true)"
+[[ "$previous" == "$mode" ]] && exit 0
+
+if systemctl --user is-active --quiet "$VM_UNIT"; then
+  systemctl --user set-property "$VM_UNIT" \
+    "CPUQuota=$quota" "CPUWeight=$weight" "IOWeight=$weight"
+fi
+
+printf '%s\n' "$mode" > "$STATE_FILE"
+logger -t sosayon-battery-saver "battery=${capacity}% status=${status} mode=${mode}"
+

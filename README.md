@@ -47,6 +47,24 @@ Ejecuta `./scripts/check-system.sh` antes de ajustar nada. En equipos con poca R
 2. Desactiva el inicio automático de la VM cuando termine su instalación.
 3. Limpia cachés solo después de revisar qué ocupan; nunca borres configuraciones ni datos personales a ciegas.
 
+### Ahorro automático con batería baja
+
+El monitor opcional reduce los recursos de la VM local de Windows cuando la batería baja a 20% o menos y los restaura al conectar el cargador. No suspende ni apaga la VM.
+
+```bash
+./scripts/install-battery-saver.sh
+systemctl --user status sosayon-battery-saver.timer
+```
+
+El límite predeterminado es 20%. Puedes desinstalarlo con:
+
+```bash
+systemctl --user disable --now sosayon-battery-saver.timer
+rm ~/.config/systemd/user/sosayon-battery-saver.{service,timer}
+rm ~/.local/bin/sosayon-battery-saver
+systemctl --user daemon-reload
+```
+
 ## Licencia
 
 MIT. Consulta [SECURITY.md](SECURITY.md) antes de publicar cambios.

@@ -23,14 +23,13 @@ else
   weight="100"
 fi
 
-previous="$(cat "$STATE_FILE" 2>/dev/null || true)"
-[[ "$previous" == "$mode" ]] && exit 0
-
 if systemctl --user is-active --quiet "$VM_UNIT"; then
   systemctl --user set-property "$VM_UNIT" \
     "CPUQuota=$quota" "CPUWeight=$weight" "IOWeight=$weight"
 fi
 
+previous="$(cat "$STATE_FILE" 2>/dev/null || true)"
 printf '%s\n' "$mode" > "$STATE_FILE"
-logger -t sosayon-battery-saver "battery=${capacity}% status=${status} mode=${mode}"
-
+if [[ "$previous" != "$mode" ]]; then
+  logger -t sosayon-battery-saver "battery=${capacity}% status=${status} mode=${mode}"
+fi

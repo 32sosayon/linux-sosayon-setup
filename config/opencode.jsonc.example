@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/smollm2:135m-instruct-q3_K_M",
+  "providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:11435/v1"
+      }
+    }
+  },
+  "experimental": {
+    "todo": true
+  },
+  "agents": {
+    "compaction": { "model": "ollama/smollm2:135m-instruct-q3_K_M" },
+    "title": { "model": "ollama/smollm2:135m-instruct-q3_K_M" },
+    "summary": { "model": "ollama/smollm2:135m-instruct-q3_K_M" }
+  }
+}

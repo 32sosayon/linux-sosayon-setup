@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.token
+secrets/
+private/
+*.qcow2
+*.iso
+node_modules/
+__pycache__/

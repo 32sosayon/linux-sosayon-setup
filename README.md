@@ -68,3 +68,9 @@ systemctl --user daemon-reload
 ## Licencia
 
 MIT. Consulta [SECURITY.md](SECURITY.md) antes de publicar cambios.
+
+![Linux Sosayon Setup](promo.svg)
+
+## Verificación automática
+
+Los scripts se revisan con ShellCheck en cada push y pull request.

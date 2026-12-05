@@ -1,0 +1,7 @@
+# Laboratorio de sistemas, sin tocar tu equipo
+
+- PC Windows o Linux con QEMU x86-64 instalado: usa una **ISO live legítima** del proveedor y su SHA-256 verificado. `node taller-vm.mjs --plan archivo.iso` muestra el plan sin ejecutar nada. `node taller-vm.mjs --arrancar archivo.iso SHA256` arranca manualmente sin red y sin conectar discos físicos. Para recibir paquetes en la máquina virtual hace falta una red explícita aparte; en esta prueba permanece apagada.
+- La receta de escritorio de [Linux Sosayon Setup](https://github.com/32sosayon/linux-sosayon-setup) reconstruye ajustes sin copiar cuentas ni claves. El lanzador no clona tu Linux real y no distribuye una ISO. La receta de OpenCode solo configura el acceso local; no incluye pesos.
+- Android: [Termux PRoot-Distro](https://github.com/termux/proot-distro) puede ejecutar programas de un entorno Linux de usuario sin root. No reemplaza el sistema de Android ni prueba un kernel diferente. Para evaluar una imagen del sistema de Android, usa una VM compatible como [AOSP Cuttlefish](https://source.android.com/docs/devices/cuttlefish/get-started).
+- **No hay ROM física preparada.** Antes de eso hace falta el modelo y variante exactos, una imagen y respaldo verificables, y la confirmación del dueño. Cambiar el estado del cargador puede borrar datos. No se omiten controles de compatibilidad.
+- En este entorno no había QEMU ni dispositivo físico conectado. Se probó el plan del lanzador, no el arranque de una ISO, una ROM o Termux.

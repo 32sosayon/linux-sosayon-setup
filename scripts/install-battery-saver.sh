@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repo="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+repo="$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)"
 mkdir -p "$HOME/.local/bin" "$HOME/.config/systemd/user"
 install -m 755 "$repo/scripts/sosayon-battery-saver" "$HOME/.local/bin/sosayon-battery-saver"
 install -m 644 "$repo/systemd/sosayon-battery-saver.service" \
